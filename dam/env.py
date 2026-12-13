@@ -13,8 +13,9 @@ rules -> actions drawn independently for every environment instance. The agent
 cannot know ``perm`` a priori: it is recoverable only from past experience in
 which some situation with the same marker was acted upon and scored.
 
-The coupling parameter ``rho`` sets P(c = r); with probability 1 - rho the
-cluster is drawn uniformly and independently of the rule. It therefore
+The coupling parameter ``rho`` selects a mixture: with probability rho the
+cluster matches the rule; otherwise it is drawn uniformly and independently.
+For n_clusters == n_rules == n, P(c = r) = rho + (1 - rho) / n. It therefore
 interpolates between two regimes:
 
     rho = 1  semantic similarity is a sufficient statistic for utility;
